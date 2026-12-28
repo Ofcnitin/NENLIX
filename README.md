@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🌊 Nami
+# 🌊 Nenlix
 
 ### Anime discovery, tracking & streaming — in one beautiful web app
 
@@ -8,7 +8,7 @@
 [![Backend](https://img.shields.io/badge/API-nami--streaming--api.onrender.com-blue?style=for-the-badge)](https://nami-streaming-api.onrender.com/api/v1/health)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](LICENSE)
 
-**[🌐 Open Nami](https://nenlix.pages.dev)** · [Report a Bug](https://github.com/Ofcnitin/NENLIX/issues) · [Request a Feature](https://github.com/Ofcnitin/NENLIX/issues)
+**[🌐 Open Nenlix](https://nenlix.pages.dev)** · [Report a Bug](https://github.com/Ofcnitin/NENLIX/issues) · [Request a Feature](https://github.com/Ofcnitin/NENLIX/issues)
 
 </div>
 
@@ -18,11 +18,11 @@
 
 | Home | Browse |
 |:---:|:---:|
-| ![Nami home page](https://nenlix.pages.dev/public/screenshots/home.jpg) | ![Nami browse page](https://nenlix.pages.dev/public/screenshots/browse.jpg) |
+| ![Nenlix home page](https://nenlix.pages.dev/public/screenshots/home.jpg) | ![Nenlix browse page](https://nenlix.pages.dev/public/screenshots/browse.jpg) |
 
 ## ✨ About
 
-**Nami** is an open-source anime web app with AniList-powered metadata, airing discovery, personal tracking, and a provider-backed streaming player. The repository includes the **Aniraku Go backend** under `backend/` — no separate backend repository needed.
+**Nenlix** is an open-source anime web app with AniList-powered metadata, airing discovery, personal tracking, and a provider-backed streaming player. The repository includes the **Aniraku Go backend** under `backend/` — no separate backend repository needed.
 
 The live deployment runs entirely on free tiers:
 
@@ -108,7 +108,7 @@ A root-level `render.yaml` is included.
 
 ## 🔌 Streaming API
 
-Nami calls:
+Nenlix calls:
 
 - `GET /api/v1/servers?animeId=<AniList ID>&episode=<number>&lang=sub|dub` — server discovery
 - `POST /api/v1/stream` — final resolver fallback
@@ -121,12 +121,12 @@ Media URLs are returned through the backend's own `/api/v1/proxy` gateway so pro
 - `.env.backend.example` is a safe template — copy it to `.env.backend` and **never commit** the populated file.
 - Supabase and OAuth settings are optional; streaming works without them. To enable accounts: create a Supabase project, run both files in `supabase/migrations/` in order, fill in `config.js`, and turn off new sign-ups once everyone has joined.
 - The backend's source collectors depend on upstream providers and network egress. A provider may be unavailable, change its site, or return no episode for a title — the player tries other providers, then the resolver fallback.
-- Use only media you are authorized to access and distribute. Hosting does not itself grant media rights, and Nami does not bundle episode video files.
+- Use only media you are authorized to access and distribute. Hosting does not itself grant media rights, and Nenlix does not bundle episode video files.
 
 ## 📁 Project Layout
 
 ```text
-src/                    Nami frontend (app.js, subtitles.js, styles.css)
+src/                    Nenlix frontend (app.js, subtitles.js, styles.css)
 public/                 Static assets
 backend/                Aniraku Go streaming API and provider modules
 docs/                   Integration documentation
@@ -153,7 +153,7 @@ Issues and pull requests are welcome. Please keep changes focused, run `npm run 
 
 ## 📄 License
 
-Nami is released under the **[MIT License](LICENSE)** — free to use, copy, modify and distribute, with attribution.
+Nenlix is released under the **[MIT License](LICENSE)** — free to use, copy, modify and distribute, with attribution.
 
 The included Aniraku backend (`backend/`) is also MIT-licensed; see [backend/LICENSE](backend/LICENSE) and [backend/README.md](backend/README.md) for its notices. Anime metadata is provided by [AniList](https://anilist.co); all artwork and titles belong to their respective owners.
 
@@ -161,6 +161,6 @@ The included Aniraku backend (`backend/`) is also MIT-licensed; see [backend/LIC
 
 <div align="center">
 
-Made with 🌊 · **[Open Nami →](https://nenlix.pages.dev)**
+Made with 🌊 · **[Open Nenlix →](https://nenlix.pages.dev)**
 
 </div>
