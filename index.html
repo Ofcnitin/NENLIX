@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#070b16" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="description" content="Discover anime, follow the season, and keep your place." />
+  <title>Nami — Anime, in your flow</title>
+  <link rel="preconnect" href="https://graphql.anilist.co" />
+  <link rel="preconnect" href="https://s4.anilist.co" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap" />
+  <link rel="stylesheet" href="/src/styles.css" />
+  <link rel="icon" href="/public/favicon.svg" type="image/svg+xml" />
+</head>
+<body>
+  <a class="skip-link" href="#app">Skip to content</a>
+  <div class="environment" id="environment" aria-hidden="true"><div class="env-image"></div><div class="env-wash"></div><div class="env-grain"></div></div>
+  <header class="topbar">
+    <a class="brand" href="#/" aria-label="Nami home"><span class="brand-mark">波</span><span class="brand-word">nami<span class="brand-dot">.</span></span></a>
+    <nav class="desktop-nav" aria-label="Main navigation">
+      <a href="#/" data-nav="home">Discover</a><a href="#/airing" data-nav="airing">Airing</a><a href="#/browse" data-nav="browse">Browse</a><a href="#/library" data-nav="library">My Library</a>
+    </nav>
+    <div class="top-actions">
+      <button class="search-trigger" id="open-search" aria-label="Search anime"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span>Search anime</span><kbd>⌘ K</kbd></button>
+      <button class="avatar-button" id="profile-button" aria-label="Profile and settings">N</button>
+    </div>
+  </header>
+  <main id="app" class="app-shell" tabindex="-1"><div class="loading-shell"><span class="loader"></span><p>Finding your next favorite…</p></div></main>
+  <nav class="mobile-nav" aria-label="Mobile navigation">
+    <a href="#/" data-nav="home"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z"/></svg>Home</a>
+    <a href="#/airing" data-nav="airing"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 2"/></svg>Airing</a>
+    <a href="#/browse" data-nav="browse"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/></svg>Browse</a>
+    <a href="#/library" data-nav="library"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 4h11a1 1 0 0 1 1 1v15l-6.5-4-6.5 4V5a1 1 0 0 1 1-1z"/></svg>Library</a>
+  </nav>
+  <div id="modal-root"></div>
+  <script src="/config.js"></script>
+  <script type="module" src="/src/app.js"></script>
+</body>
+</html>

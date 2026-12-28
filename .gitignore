@@ -1,0 +1,11 @@
+.env
+.env.*
+!.env.backend.example
+node_modules/
+dist/
+.DS_Store
+*.log
+backend/aniraku-server
+
+dist/
+.env.backend
