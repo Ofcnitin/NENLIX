@@ -1,110 +1,166 @@
-# Nami — anime discovery, tracking & streaming
+<div align="center">
 
-Nami is an open-source anime web app with AniList metadata, airing discovery, personal tracking and a provider-backed streaming player. The repository now includes the **Aniraku Go backend** under `backend/`; you do not need to locate or download a separate backend repository.
+# 🌊 Nami
 
-## Included
+### Anime discovery, tracking & streaming — in one beautiful web app
 
-- AniList-powered search, trending, seasonal, airing and title pages.
-- Watch history, resume position, continue-watching, bookmarks, title/episode notes, ratings and comments.
-- Player with Sub/Dub discovery, provider/server selection, HLS and MP4 playback, HLS quality/audio/subtitle tracks, seeking, and automatic source fallback.
-- Aniraku backend: Go API, provider manager, server discovery, stream resolver, guarded media proxy, HLS rewriting, episode metadata fallback and health endpoint.
-- Optional Supabase user-data sync and backend account/sync endpoints.
-- Spatial UI: translucent glass planes floating over an environment lit by the current title's artwork, a floating ornament nav (bottom dock on phones), depth/tilt on cards, and fallbacks for reduced motion and reduced transparency.
-- Responsive desktop and mobile UI.
+[![Live Site](https://img.shields.io/badge/▶_Live_Site-nenlix.pages.dev-2ea44f?style=for-the-badge)](https://nenlix.pages.dev)
+[![Backend](https://img.shields.io/badge/API-nami--streaming--api.onrender.com-blue?style=for-the-badge)](https://nami-streaming-api.onrender.com/api/v1/health)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](LICENSE)
 
-## Friend-circle quick start
+**[🌐 Open Nami](https://nenlix.pages.dev)** · [Report a Bug](https://github.com/Ofcnitin/NENLIX/issues) · [Request a Feature](https://github.com/Ofcnitin/NENLIX/issues)
 
-1. Run `sh start.sh` (needs Docker), then open <http://localhost:8080>. Friends on the same network use `http://YOUR-IP:8080`; nothing to configure.
-2. For friends elsewhere, use a private network such as Tailscale rather than exposing the port to the internet.
-3. Optional accounts and sync: create a Supabase project, run both files in `supabase/migrations/` in order, fill in `config.js`, and turn off new sign-ups once everyone has joined.
+</div>
 
-## Quick start — local development
+---
 
-Requirements:
-- Docker with Docker Compose (recommended for the Go backend).
-- Node.js 20+ and Python 3 for the static frontend.
+## 📸 Screenshots
 
-1. Create the backend environment file:
+| Home | Browse |
+|:---:|:---:|
+| ![Nami home page](https://nenlix.pages.dev/public/screenshots/home.jpg) | ![Nami browse page](https://nenlix.pages.dev/public/screenshots/browse.jpg) |
 
-   ```bash
-   cp .env.backend.example .env.backend
-   ```
+## ✨ About
 
-2. Start the streaming backend:
+**Nami** is an open-source anime web app with AniList-powered metadata, airing discovery, personal tracking, and a provider-backed streaming player. The repository includes the **Aniraku Go backend** under `backend/` — no separate backend repository needed.
 
-   ```bash
-   docker compose up --build -d
-   ```
+The live deployment runs entirely on free tiers:
 
-3. Check backend health:
+| Piece | Service | URL |
+|---|---|---|
+| Frontend | Cloudflare Pages | https://nenlix.pages.dev |
+| Streaming API | Render (Free) | https://nami-streaming-api.onrender.com |
+| Metadata | AniList GraphQL API | https://anilist.co |
+| Accounts & sync (optional) | Supabase | — |
 
-   ```bash
-   curl http://localhost:43211/api/v1/health
-   ```
+> ⏳ The free backend sleeps when idle, so the first streaming request after a break can take about a minute to wake up.
 
-4. In a second terminal, start Nami:
+## 🚀 Features
 
-   ```bash
-   npm run dev
-   ```
+- 🔍 **Discovery** — AniList-powered search, trending, popular, seasonal and recently-aired rows, plus rich title pages
+- 📺 **Streaming player** — Sub/Dub discovery, provider & server selection, HLS and MP4 playback, quality/audio/subtitle tracks, seeking, and automatic source fallback
+- 🔖 **Personal tracking** — watch history, resume position, continue-watching, bookmarks, title/episode notes, ratings and comments
+- 👤 **Guest-first** — everything works without an account; progress stays in your browser
+- ☁️ **Optional cloud sync** — Supabase-backed accounts with row-level security for syncing your library across devices
+- 🎨 **Spatial UI** — translucent glass planes over artwork-lit environments, floating ornament nav (bottom dock on phones), depth/tilt cards, reduced-motion and reduced-transparency fallbacks
+- 📱 **Fully responsive** — desktop and mobile layouts
+- ⚙️ **Aniraku backend** — Go API with provider manager, server discovery, stream resolver, guarded media proxy, HLS rewriting, episode-metadata fallback and a health endpoint
 
-5. Open <http://localhost:4173>. Go to **Profile → Streaming backend** and set:
+## 🛠️ Tech Stack
 
-   ```text
-   http://localhost:43211
-   ```
+| Layer | Technology |
+|---|---|
+| Frontend | Vanilla JavaScript (ES modules), HTML, CSS — no framework, no build dependencies |
+| Backend | Go (Aniraku), Docker |
+| Metadata | AniList GraphQL |
+| Database / Auth (optional) | Supabase (Postgres + RLS) |
+| Hosting | Cloudflare Pages (frontend) · Render (backend) |
+| Tests | Node.js built-in test runner |
 
-The local CORS origins are already included in `.env.backend.example`. If you change the frontend port, add that exact origin to `ANIRAKU_CORS_ORIGINS` and restart the backend.
+## 🏃 Quick Start (local)
 
-## Deploy the backend
+**Requirements:** Docker with Docker Compose (backend), Node.js 20+ (frontend).
 
-A root-level `render.yaml` is included for the Render Blueprint flow.
+```bash
+# 1. Clone
+git clone https://github.com/Ofcnitin/NENLIX.git
+cd NENLIX
 
-1. Push this repository to your GitHub account.
-2. In Render, create a **Blueprint** from that repository and select the included `render.yaml`.
-3. Set `ANIRAKU_CORS_ORIGINS` to the exact public Nami origin, e.g. `https://your-site.pages.dev` (comma-separated if you have multiple origins).
-4. Optional: configure `TMDB_READ_ACCESS_TOKEN` for additional episode metadata fallback.
-5. Optional: configure Supabase URL and anon key if you want the backend's account/sync endpoints. These are not required for public server discovery/playback.
-6. Wait for `/api/v1/health` to report healthy. Copy the deployed backend origin (e.g. `https://nami-streaming-api.onrender.com`).
-7. Open Nami → Profile → Streaming backend, paste that origin and save.
+# 2. Backend environment
+cp .env.backend.example .env.backend
 
-For Cloudflare Pages, deploy the Nami project root as a static site and configure SPA fallback to `/index.html`. Keep the backend as a separate service; Cloudflare Pages cannot run the Go API process itself.
+# 3. Start the streaming backend
+docker compose up --build -d
+curl http://localhost:43211/api/v1/health
 
-## Streaming API wiring
-
-Nami calls:
-- `GET /api/v1/servers?animeId=<AniList ID>&episode=<number>&lang=sub|dub`
-- `POST /api/v1/stream` as a final resolver fallback.
-- The backend returns media URLs through its own `/api/v1/proxy` gateway so provider-specific headers and HLS rewriting remain server-side.
-
-The frontend is already wired to this response contract. See [docs/STREAMING.md](docs/STREAMING.md) and the backend's [provider guide](backend/docs/PROVIDERS.md).
-
-## Configuration notes
-
-- `.env.backend.example` is a safe template; copy it to `.env.backend`. Never commit the populated file.
-- Supabase and OAuth settings are optional for the streaming endpoints. Configure them only if you want those account features.
-- The backend's source collectors depend on upstream providers and network egress. A provider may be unavailable, change its site, or return no episode for a particular title. The player tries other returned providers and then the resolver fallback.
-- Live provider availability has not been guaranteed by a local build check. Verify with a real episode after deployment.
-- Use only media you are authorized to access and distribute. Private hosting does not itself grant media rights. Nami does not bundle episode video files.
-
-## Metadata and user data
-
-Anime metadata is fetched from AniList. Guest progress and personal data stay in the browser. Optional Supabase integration uses the included RLS migration in `supabase/migrations/0001_nami_user_data.sql`.
-
-## Project layout
-
-```text
-src/                    Nami frontend
-public/                 Static assets
-backend/                Aniraku Go streaming API and provider modules
-docs/                   Nami integration documentation
-supabase/               Optional user-data schema and RLS
-.env.backend.example    Local backend environment template
-docker-compose.yml      Local backend runner
-render.yaml             Render backend Blueprint
+# 4. Start the frontend (second terminal)
+npm run dev
 ```
 
-## License and upstream notices
+Open <http://localhost:4173>, then go to **Profile → Streaming backend** and set `http://localhost:43211`.
 
-Nami's frontend and included backend retain their respective license and attribution files. Review `backend/LICENSE`, `backend/README.md`, and upstream provider terms before deployment. The Aniraku backend is included as a separate component; its license and obligations remain applicable.
+**Friend-circle mode:** run `sh start.sh` (needs Docker) and open <http://localhost:8080>. Friends on the same network use `http://YOUR-IP:8080` — nothing to configure. For friends elsewhere, use a private network such as Tailscale rather than exposing the port to the internet.
 
+## ☁️ Deployment
+
+This repo deploys as two pieces:
+
+### Backend — Render
+
+A root-level `render.yaml` is included.
+
+1. Push this repository to your GitHub account.
+2. In Render, create a **Web Service** (Docker, free instance) from the repo — root directory `backend/`, Dockerfile `./Dockerfile`, health check `/api/v1/health`. (The Blueprint flow may ask for payment details; the manual free Web Service does not.)
+3. Set environment variables:
+   - `PORT=43211`
+   - `ANIRAKU_SERVER_HOST=0.0.0.0`
+   - `ANIRAKU_SERVER_DEBUG=false`
+   - `ANIRAKU_CORS_ORIGINS=https://your-site.pages.dev` (exact frontend origin; comma-separated for multiple)
+   - Optional: `TMDB_READ_ACCESS_TOKEN`, Supabase keys for account/sync endpoints
+4. Wait for `/api/v1/health` to report `{"status":"ok"}`.
+
+### Frontend — Cloudflare Pages
+
+1. Create a Pages project from this repo (or direct-upload the build output).
+2. Build command: `npm run build` · Output directory: `dist`
+3. Set `streamingApiBase` in `config.js` to your backend origin, e.g. `https://nami-streaming-api.onrender.com`.
+4. Make sure the backend's `ANIRAKU_CORS_ORIGINS` contains your exact Pages origin.
+
+## 🔌 Streaming API
+
+Nami calls:
+
+- `GET /api/v1/servers?animeId=<AniList ID>&episode=<number>&lang=sub|dub` — server discovery
+- `POST /api/v1/stream` — final resolver fallback
+- `GET /api/v1/health` — health check
+
+Media URLs are returned through the backend's own `/api/v1/proxy` gateway so provider-specific headers and HLS rewriting stay server-side. See [docs/STREAMING.md](docs/STREAMING.md) and the backend's [provider guide](backend/docs/PROVIDERS.md).
+
+## ⚙️ Configuration Notes
+
+- `.env.backend.example` is a safe template — copy it to `.env.backend` and **never commit** the populated file.
+- Supabase and OAuth settings are optional; streaming works without them. To enable accounts: create a Supabase project, run both files in `supabase/migrations/` in order, fill in `config.js`, and turn off new sign-ups once everyone has joined.
+- The backend's source collectors depend on upstream providers and network egress. A provider may be unavailable, change its site, or return no episode for a title — the player tries other providers, then the resolver fallback.
+- Use only media you are authorized to access and distribute. Hosting does not itself grant media rights, and Nami does not bundle episode video files.
+
+## 📁 Project Layout
+
+```text
+src/                    Nami frontend (app.js, subtitles.js, styles.css)
+public/                 Static assets
+backend/                Aniraku Go streaming API and provider modules
+docs/                   Integration documentation
+supabase/               Optional user-data schema and RLS migrations
+scripts/                Build check + static bundle writer
+tests/                  Node test suite
+config.js               Frontend runtime config (backend URL, Supabase)
+.env.backend.example    Local backend environment template
+docker-compose.yml      Local backend runner
+render.yaml             Render backend definition
+```
+
+## 🧪 Development
+
+```bash
+npm run build   # build check + writes static site to dist/
+npm test        # run the test suite
+npm run dev     # serve locally on :4173
+```
+
+## 🤝 Contributing
+
+Issues and pull requests are welcome. Please keep changes focused, run `npm run build && npm test` before submitting, and never commit secrets or populated `.env` files. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## 📄 License
+
+Nami is released under the **[MIT License](LICENSE)** — free to use, copy, modify and distribute, with attribution.
+
+The included Aniraku backend (`backend/`) is also MIT-licensed; see [backend/LICENSE](backend/LICENSE) and [backend/README.md](backend/README.md) for its notices. Anime metadata is provided by [AniList](https://anilist.co); all artwork and titles belong to their respective owners.
+
+---
+
+<div align="center">
+
+Made with 🌊 · **[Open Nami →](https://nenlix.pages.dev)**
+
+</div>
