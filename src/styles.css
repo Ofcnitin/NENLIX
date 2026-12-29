@@ -428,7 +428,9 @@ h1, h2, h3 { font-family: var(--font-display); }
 .np { position: relative; background: #000; border-radius: 20px; overflow: hidden; user-select: none; }
 .np .video-shell { margin: 0; border: 0; border-radius: 0; aspect-ratio: 16 / 9; }
 .np video { width: 100%; height: 100%; object-fit: contain; }
-.np.fill video { object-fit: cover; }
+.np .video-shell video { width: 100% !important; height: 100% !important; max-height: none !important; object-fit: contain !important; }
+.np[data-fit="1"] .video-shell video { object-fit: fill !important; }
+.np[data-fit="2"] .video-shell video { object-fit: cover !important; }
 .np button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; border: 0; background: none; color: #fff; font: inherit; font-size: 13px; cursor: pointer; padding: 8px; }
 .np svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .np-ui { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; background: rgba(0, 0, 0, .45); color: #fff; opacity: 0; pointer-events: none; transition: opacity .2s; }
@@ -461,3 +463,14 @@ h1, h2, h3 { font-family: var(--font-display); }
 .np:fullscreen { border-radius: 0; display: flex; align-items: center; }
 .np:fullscreen .video-shell { width: 100%; height: 100%; aspect-ratio: auto; }
 @media (max-width: 600px) { .np:not(:fullscreen) .np-actions span { display: none; } }
+
+/* phones: player options stacked one per row */
+@media (max-width: 600px), (max-height: 500px) {
+  .stream-toolbar, .np .np-sheet { flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 10px; overflow: hidden auto; border-radius: 20px; }
+  .stream-toolbar label { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .stream-toolbar select { width: 68%; min-width: 0; }
+  .stream-toolbar .chip { flex: none; width: 100%; justify-content: center; }
+}
+@media (max-width: 600px) {
+  .np:not(:fullscreen) .np-sheet { position: fixed; inset: auto 12px calc(96px + env(safe-area-inset-bottom, 0px)) 12px; max-height: 60vh; z-index: 60; }
+}

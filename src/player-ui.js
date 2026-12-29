@@ -15,7 +15,7 @@ function mount(shell, tools) {
     <div class="np-top"><button data-np="back" aria-label="Back">${icon(I.back)}</button><div class="np-title"></div></div>
     <div class="np-mid"><button data-np="rew" aria-label="Back 10 seconds">−10</button><button data-np="play" aria-label="Play or pause">${icon(I.play)}</button><button data-np="fwd" aria-label="Forward 10 seconds">+10</button></div>
     <div class="np-bottom"><div class="np-seek"><span class="np-now">00:00</span><input type="range" min="0" max="1000" value="0" aria-label="Seek"><span class="np-end">00:00</span></div>
-    <div class="np-actions"><button data-np="lock">${icon(I.lock)}<span>Lock</span></button><button data-np="fit">${icon(I.fit)}<span>Resize</span></button><button data-np="menu">${icon(I.menu)}<span>Source</span></button><button data-np="full">${icon(I.full)}<span>Full screen</span></button></div></div>
+    <div class="np-actions"><button data-np="lock">${icon(I.lock)}<span>Lock</span></button><button data-np="fit">${icon(I.fit)}<span>Normal</span></button><button data-np="menu">${icon(I.menu)}<span>Source</span></button><button data-np="full">${icon(I.full)}<span>Full screen</span></button></div></div>
   </div><button class="np-unlock" data-np="lock">${icon(I.lock)} Unlock</button><div class="np-spin"></div>`);
   tools.classList.add('np-sheet'); np.append(tools);
 
@@ -56,7 +56,12 @@ function mount(shell, tools) {
     else if (act === 'rew') seek(-10);
     else if (act === 'fwd') seek(10);
     else if (act === 'lock') np.classList.add('locked');
-    else if (act === 'fit') np.classList.toggle('fill');
+    else if (act === 'fit') {
+      const modes = ['Normal', 'Stretch', 'Zoom'], next = (Number(np.dataset.fit || 0) + 1) % 3;
+      np.dataset.fit = next;
+      q('[data-np=fit] span').textContent = modes[next];
+      q('.np-title').textContent = modes[next];
+    }
     else if (act === 'full') fullscreen().catch(() => {});
     else if (act === 'back') document.fullscreenElement ? document.exitFullscreen() : history.back();
     else if (!act && !e.target.closest('input')) {
