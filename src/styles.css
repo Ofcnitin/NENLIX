@@ -418,3 +418,8 @@ h1, h2, h3 { font-family: var(--font-display); }
   .hero-meta { margin: 6px 0 10px; }
   .hero-content a, .hero-content button { padding-inline: 14px; }
 }
+
+/* swipeable featured row */
+.hero-row { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; margin-bottom: 40px; padding-bottom: 8px; scrollbar-width: thin; }
+.hero-row > .hero { flex: 0 0 92%; min-width: 0; margin: 0; scroll-snap-align: start; }
+@media (max-width: 1000px) { .hero-row { scrollbar-width: none; } .hero-row > .hero { flex-basis: 88%; align-self: flex-start; } }
